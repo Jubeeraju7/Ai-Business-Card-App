@@ -55,8 +55,20 @@ class _ScanScreenState extends State<ScanScreen> {
   Future saveContact() async {
     if (contact == null) return;
 
-    await GoogleSheetsService().saveContact(contact!);
+    bool success = await GoogleSheetsService().saveContact(contact!);
 
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Contact saved to Google Sheets")),
+      );
+    } else {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Failed to save contact")));
+    }
+  }
+
+  Future viewDetails() async {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => DashboardScreen(contact: contact!)),
@@ -166,6 +178,18 @@ class _ScanScreenState extends State<ScanScreen> {
                         onPressed: saveContact,
                         icon: const Icon(Icons.save),
                         label: const Text("Save to Google Sheets"),
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(double.infinity, 45),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: ElevatedButton.icon(
+                        onPressed: viewDetails,
+                        icon: const Icon(Icons.save),
+                        label: const Text("View Details"),
                         style: ElevatedButton.styleFrom(
                           minimumSize: const Size(double.infinity, 45),
                         ),
