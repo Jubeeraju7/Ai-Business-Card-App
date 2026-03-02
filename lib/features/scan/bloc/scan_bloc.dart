@@ -13,7 +13,6 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   File? frontImage;
   File? backImage;
-
   final OCRService ocrService = OCRService();
   final GoogleSheetsService sheetsService = GoogleSheetsService();
 
