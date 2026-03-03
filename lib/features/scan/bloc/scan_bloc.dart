@@ -18,7 +18,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   ScanBloc() : super(ScanInitial()) {
 
-    /// Pick Front Image
+    // Pick front image
     on<PickFrontImageEvent>((event, emit) async {
       final image = await picker.pickImage(source: ImageSource.camera);
 
@@ -32,7 +32,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
       }
     });
 
-    /// Pick Back Image
+    // Pick back image
     on<PickBackImageEvent>((event, emit) async {
       final image = await picker.pickImage(source: ImageSource.camera);
 
@@ -46,7 +46,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
       }
     });
 
-    /// Process OCR
+    /// Process ocr
     on<ProcessCardEvent>((event, emit) async {
       emit(ScanLoading());
 

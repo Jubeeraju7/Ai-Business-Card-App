@@ -1,6 +1,6 @@
 class CardParser {
 
-  /// Extract Email
+  // Extract email
   static String? extractEmail(String text) {
     final emailRegex =
         RegExp(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}');
@@ -8,7 +8,7 @@ class CardParser {
     return match?.group(0);
   }
 
-  /// Extract Phone
+  // Extract phone
   static String? extractPhone(String text) {
     final phoneRegex =
         RegExp(r'(\+?\d[\d\s\-]{8,}\d)');
@@ -16,7 +16,7 @@ class CardParser {
     return match?.group(0);
   }
 
-  /// Extract Website
+  // Extract website
   static String? extractWebsite(String text) {
     final websiteRegex =
         RegExp(r'(https?:\/\/)?(www\.)?[a-zA-Z0-9\-]+\.[a-zA-Z]{2,}');
@@ -24,7 +24,7 @@ class CardParser {
     return match?.group(0);
   }
 
-  /// Extract Name (usually first line)
+  // Extract name (usually first line)
   static String? extractName(String text) {
     final lines = text.split('\n');
 
@@ -35,7 +35,7 @@ class CardParser {
     return null;
   }
 
-  /// Extract Company (usually second line)
+  // Extract company (usually second line)
   static String? extractCompany(String text) {
     final lines = text.split('\n');
 
